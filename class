@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="TransactionAnalyzer Flowchart">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- START -->
+        <mxCell id="start" value="START" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- INIT -->
+        <mxCell id="init" value="Create Object &#10;__init__()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="100" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- FIND FILE -->
+        <mxCell id="find" value="find_file():&#10;transactions&#10;merchant&#10;fraud" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="200" width="200" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- RUN -->
+        <mxCell id="run" value="run()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="350" y="320" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- LOAD -->
+        <mxCell id="load" value="load_data():&#10;Read CSV files" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="410" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- CLEAN -->
+        <mxCell id="clean" value="clean_data():&#10;- Remove errors&#10;- Clean amount&#10;- Detect timestamp&#10;- Remove duplicates" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="510" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- DECISION -->
+        <mxCell id="decision" value="Timestamp column exists?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="350" y="650" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- ERROR -->
+        <mxCell id="error" value="ERROR: Stop Program" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="600" y="660" width="180" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- MERGE -->
+        <mxCell id="merge" value="merge_data():&#10;Merge + Map + Type" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="780" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- SUMMARY -->
+        <mxCell id="summary" value="summary():&#10;Business type stats" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="890" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ANALYSIS -->
+        <mxCell id="analysis" value="analysis():&#10;Generate Charts" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="990" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- END -->
+        <mxCell id="end" value="END" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1100" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ARROWS -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="start" target="init"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="init" target="find"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="find" target="run"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="run" target="load"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="load" target="clean"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="clean" target="decision"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="decision" target="merge"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="decision" target="error"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="merge" target="summary"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="summary" target="analysis"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" parent="1" source="analysis" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
